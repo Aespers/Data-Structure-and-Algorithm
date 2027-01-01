@@ -27,29 +27,30 @@ class doubly_linked_list:
     def __init__(self, head=None, tail=None):
         self.head = node()
         self.tail = node()
+        self.head.next = self.tail
+        self.tail.prev = self.head
 
     def display(self):
         elements = []
-        current = self.head
+        current = self.head.next
 
         while current.next != None:
-            current = current.next
             elements.append(current.data)
+            current = current.next
 
         print(elements)
 
     def insert_beginning(self, data):
         new_node = node(data, prev=self.head)
         new_node.next = self.head.next
+        self.head.next.prev = new_node
         self.head.next = new_node
 
-    def inset_last(self, data):
+    def insert_last(self, data):
         new_node = node(data, next=self.tail)
+        new_node.prev = self.tail.prev
         self.tail.prev.next = new_node
         self.tail.prev = new_node
-
-
-head = tail = node(1)
 
 
 my_list = doubly_linked_list()
@@ -60,6 +61,7 @@ my_list.insert_beginning(1)
 my_list.insert_beginning(2)
 my_list.insert_beginning(3)
 my_list.insert_beginning(4)
+my_list.insert_last(0)
 my_list.display()
 
 
