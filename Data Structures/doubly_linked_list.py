@@ -39,9 +39,13 @@ class doubly_linked_list:
         print(elements)
 
     def insert_beginning(self, data):
-        new_node = node(data, next=self.head)
-        self.head.prev = new_node
-        self.head = new_node
+        new_node = node(data, prev=self.head)
+        new_node.next = self.head.next
+        self.head.next = new_node
+
+    def inset_last(self, data):
+        new_node = node(data, next=self.tail)
+        self.tail.prev = new_node
 
 
 head = tail = node(1)
