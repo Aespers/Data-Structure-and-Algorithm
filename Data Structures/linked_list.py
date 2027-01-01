@@ -4,6 +4,9 @@ class Node:
         self.data = data
         self.next = None
 
+    def __str__(self):
+        return self.data
+
 
 class LinkedList:
     # Creating a linked list
@@ -111,3 +114,5 @@ print("Element at second index is", my_list.get(2))
 my_list.insert_beginning(10)
 my_list.insert_beginning(11)
 my_list.display()
+
+my_list.get(2)

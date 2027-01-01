@@ -40,6 +40,34 @@ class doubly_linked_list:
 
         print(elements)
 
+    def display_reverse(self):
+        elements = []
+        current = self.tail.prev
+
+        while current.prev != None:
+            elements.append(current.data)
+            current = current.prev
+
+        print(elements)
+
+    def len(self):
+        index = 0
+        current = self.head.next
+        while current.next is not None:
+            current = current.next
+            if current is not None:
+                index += 1
+
+        return index
+
+    def get(self, index):
+
+        current = self.head.next
+        for i in range(index):
+            current = current.next
+
+        return current
+
     def insert_beginning(self, data):
         new_node = node(data, prev=self.head)
         new_node.next = self.head.next
@@ -51,6 +79,18 @@ class doubly_linked_list:
         new_node.prev = self.tail.prev
         self.tail.prev.next = new_node
         self.tail.prev = new_node
+
+    def erase(self, index):
+        current = self.head.next
+
+        if index >= self.len() or index < 0:
+            return None
+
+        for i in range(index):
+            current = current.next
+
+        current.prev.next = current.next
+        current.next.prev = current.prev
 
 
 my_list = doubly_linked_list()
