@@ -27,8 +27,8 @@ class linked_list:
 
     def insert_beginning(self, data):
         new_node = node(data)
-        new_node.next = self.head
-        self.head = new_node
+        new_node.next = self.head.next
+        self.head.next = new_node
 
     def len(self):
         current = self.head
@@ -57,7 +57,7 @@ class linked_list:
             return None
 
         current_index = 0
-        current_node = self.head
+        current_node = self.head.next
 
         while current_index != index:
             current_index += 1
@@ -66,9 +66,9 @@ class linked_list:
         return current_node.data
 
     def erase(self, index):
-
+        '''
         current_index = 0
-        current_node = self.head
+        current_node = self.head.next
 
         if index >= self.len():
             print("The linked list does not contain that many objects")
@@ -81,6 +81,19 @@ class linked_list:
 
         if current_index == index:
             last_node.next = current_node.next
+
+        '''
+
+        current_node = self.head
+
+        if index > self.len() or index < 0:
+            return None
+
+        # Finds the index with a loop. Current node find the element before the index since the head is a dummy node.
+        for i in range(index):
+            current_node = current_node.next
+
+        current_node.next = current_node.next.next
 
 
 my_list = linked_list()
