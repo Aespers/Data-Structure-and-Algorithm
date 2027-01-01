@@ -52,7 +52,7 @@ class linked_list:
 
     def get(self, index):
 
-        if index >= self.len():
+        if index >= self.len() or index < 0:
             print("ERROR")
             return None
 
@@ -86,7 +86,7 @@ class linked_list:
 
         current_node = self.head
 
-        if index > self.len() or index < 0:
+        if index >= self.len() or index < 0:
             return None
 
         # Finds the index with a loop. Current node find the element before the index since the head is a dummy node.
