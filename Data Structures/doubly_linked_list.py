@@ -66,7 +66,7 @@ class doubly_linked_list:
         for i in range(index):
             current = current.next
 
-        return current
+        return current.data
 
     def insert_beginning(self, data):
         new_node = node(data, prev=self.head)
