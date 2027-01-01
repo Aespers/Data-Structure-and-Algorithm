@@ -1,14 +1,14 @@
-class node:
+class Node:
     # Creating a node class
     def __init__(self, data=None):
         self.data = data
         self.next = None
 
 
-class linked_list:
+class LinkedList:
     # Creating a linked list
     def __init__(self):
-        self.head = node()
+        self.head = Node()
 
     def append(self, data):
         """
@@ -16,7 +16,7 @@ class linked_list:
         """
 
         # First create the new node using the node class created earlier
-        new_node = node(data)
+        new_node = Node(data)
         current = self.head
 
         # If the linked list is not empty, go to the next node, until it reaches the end of the linked list.
@@ -26,7 +26,7 @@ class linked_list:
         current.next = new_node
 
     def insert_beginning(self, data):
-        new_node = node(data)
+        new_node = Node(data)
         new_node.next = self.head.next
         self.head.next = new_node
 
@@ -96,7 +96,7 @@ class linked_list:
         current_node.next = current_node.next.next
 
 
-my_list = linked_list()
+my_list = LinkedList()
 
 my_list.display()
 
