@@ -1,4 +1,4 @@
-class node:
+class Node:
     def __init__(self, data=None, prev=None, next=None):
         self.data = data
         self.prev = prev
@@ -23,10 +23,10 @@ class node:
         self.prev = prev
 
 
-class doubly_linked_list:
+class DoublyLinkedList:
     def __init__(self, head=None, tail=None):
-        self.head = node()
-        self.tail = node()
+        self.head = Node()
+        self.tail = Node()
         self.head.next = self.tail
         self.tail.prev = self.head
 
@@ -69,13 +69,13 @@ class doubly_linked_list:
         return current.data
 
     def insert_beginning(self, data):
-        new_node = node(data, prev=self.head)
+        new_node = Node(data, prev=self.head)
         new_node.next = self.head.next
         self.head.next.prev = new_node
         self.head.next = new_node
 
     def insert_last(self, data):
-        new_node = node(data, next=self.tail)
+        new_node = Node(data, next=self.tail)
         new_node.prev = self.tail.prev
         self.tail.prev.next = new_node
         self.tail.prev = new_node
@@ -93,7 +93,7 @@ class doubly_linked_list:
         current.next.prev = current.prev
 
 
-my_list = doubly_linked_list()
+my_list = DoublyLinkedList()
 
 my_list.display()
 
