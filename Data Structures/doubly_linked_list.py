@@ -45,6 +45,7 @@ class doubly_linked_list:
 
     def inset_last(self, data):
         new_node = node(data, next=self.tail)
+        self.tail.prev.next = new_node
         self.tail.prev = new_node
 
 
