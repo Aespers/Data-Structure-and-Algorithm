@@ -29,6 +29,8 @@ class BinarySearchTree:
                     current.right = Node(val)
                     return
                 current = current.right
+            else:
+                return
 
     def search(self, val):
         current = self.root
@@ -44,6 +46,46 @@ class BinarySearchTree:
                 current = current.left
 
         return current
+
+    def delete(self, node):
+
+        current = self.root
+        parent = None
+
+        while current is not None and node != current.val:
+            parent = current
+
+            if node > current.val:
+                current = current.right
+
+            elif node < current.val:
+                current = current.left
+
+        if current is None:
+            return
+
+        if current.left is not None and current.right is not None:
+            successor_parent = current
+            successor = current.right
+
+            while successor.left is not None:
+                successor_parent = successor
+                successor = successor.left
+
+            current = successor
+            parent = successor_parent
+
+        if current.left is not None:
+            child = current.left
+        else:
+            child = current.right
+
+        if parent is None:
+            self.root = child
+        elif parent.left is current:
+            parent.left = child
+        else:
+            parent.right = child
 
 
 myTree = BinarySearchTree()
