@@ -72,6 +72,8 @@ class BinarySearchTree:
                 successor_parent = successor
                 successor = successor.left
 
+            current.val = successor.val
+
             current = successor
             parent = successor_parent
 
