@@ -15,8 +15,9 @@ class BinarySearchTree:
 
     def insert(self, val):
         current = self.root
-        if current == None:
+        if current is None:
             self.root = Node(val)
+            return
 
         while current is not None:
             if val < current.val:
@@ -47,18 +48,18 @@ class BinarySearchTree:
 
         return current
 
-    def delete(self, node):
+    def delete(self, val):
 
         current = self.root
         parent = None
 
-        while current is not None and node != current.val:
+        while current is not None and val != current.val:
             parent = current
 
-            if node > current.val:
+            if val > current.val:
                 current = current.right
 
-            elif node < current.val:
+            elif val < current.val:
                 current = current.left
 
         if current is None:
@@ -88,6 +89,19 @@ class BinarySearchTree:
             parent.left = child
         else:
             parent.right = child
+
+    def inorder(self):
+        values = []
+
+        def visit(node):
+            if node is None:
+                return
+            visit(node.left)
+            values.append(node.val)
+            visit(node.right)
+
+        visit(self.root)
+        return values
 
 
 myTree = BinarySearchTree()
